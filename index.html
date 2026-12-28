@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="edition" content="wing-3">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#d4d1d3">
+<meta name="description" content="拉开羽毛，沿五线谱翻阅八句话。点左下角的文字记下今天。">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="拉线记事">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="media/badge.png">
+<link rel="apple-touch-icon" href="media/apple.png">
+<link rel="manifest" href="app.webmanifest">
+<title>拉线记事 · 羽翼版 3</title>
+<link rel="stylesheet" href="ink.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+ <symbol id="luna" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M20 2c-8 2-14 8-14 16a13 13 0 0 0 21 10A15 15 0 0 1 20 2"/></symbol>
+ <symbol id="sun" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6"/><path d="M16 2v4m0 20v4M2 16h4m20 0h4M6 6l3 3m14 14 3 3M6 26l3-3M23 9l3-3"/></symbol>
+ <symbol id="return" viewBox="0 0 28 28"><path d="M24 14H4l9-9M4 14l9 9"/></symbol>
+ <symbol id="quill" viewBox="0 0 28 28"><path d="M3 25 18 9M6 22C7 10 13 4 25 3c0 4-1 8-3 10l-5 1 3 2c-4 4-8 5-14 6Z"/></symbol>
+ <symbol id="edit" viewBox="0 0 28 28"><path d="m4 24 1-6L20 3c1-1 6 3 5 5L10 23l-6 1M16 7l5 5M5 18l5 5"/></symbol>
+ <symbol id="bin" viewBox="0 0 28 28"><path d="M4 7h20M10 7V4h8v3M7 7l1 17h12l1-17m-9 5v7m4-7v7"/></symbol>
+ <symbol id="order" viewBox="0 0 28 28"><path d="M9 4v19l-5-6m15 6V4l5 6"/></symbol>
+ <symbol id="song" viewBox="0 0 70 29"><path d="M3 13c15 9 38 6 58-7M46 5l17 0-7 15"/></symbol>
+</svg>
+<main id="window" data-place="closed">
+ <div id="world" aria-hidden="true"><canvas id="glass"></canvas></div>
+ <div id="gesture" tabindex="0" role="button" aria-label="向下拉开羽毛，或按回车键" aria-describedby="directions"></div>
+ <p class="hiddenText" id="directions">第一次下拉揭开羽毛。右拉、上滑、向下滚动或按右键浏览下一件，反向回看。点左下整组文字打开记事。点左上签名暂停微风。</p>
+ <svg id="guidance" viewBox="0 0 50 86" aria-hidden="true"><path d="M23 3Q29 35 24 76M12 61Q20 69 24 77Q32 65 38 61"/></svg>
+ <div id="margins">
+  <button id="mark" title="暂停微风" aria-label="暂停微风" hidden><span>Nioquest</span><svg viewBox="0 0 180 167" aria-hidden="true"><path d="M31 22C18 91 158 -14 162 32C166 69 45 85 63 159"/></svg></button>
+  <button id="verse" hidden>
+   <span id="subject"></span>
+   <i id="poem"><span></span><span></span></i>
+   <span id="aside"></span>
+   <i id="more">continue<svg aria-hidden="true"><use href="#song"/></svg></i>
+  </button>
+ </div>
+ <section id="journal" hidden aria-label="记事">
+  <div class="folio">
+   <div class="bar"><button id="home" aria-label="回到挂饰"><svg><use href="#return"/></svg></button>
+    <button id="look" title="欣赏羽毛近景" aria-label="欣赏羽毛近景"><svg><use href="#quill"/></svg></button>
+    <button id="new"><svg><use href="#edit"/></svg>新建</button></div>
+   <div class="masthead"><h1>记事</h1><i>Journal</i></div>
+   <div class="rule"><span id="total"></span><button id="sort">最近在前<svg><use href="#order"/></svg></button></div>
+   <div id="pages"></div>
+   <button id="first"><svg><use href="#quill"/></svg><i>Dear diary,</i><span>写下第一篇</span></button>
+   <footer>
+    <span id="local">仅存于此浏览器</span>
+    <div><button id="backup">导出</button><button id="import">导入</button><button id="install" hidden>安装</button></div>
+    <input id="pick" type="file" accept=".json,application/json" hidden>
+   </footer>
+  </div>
+ </section>
+ <section id="writing" hidden aria-label="书写">
+  <form id="form" class="folio">
+   <div class="bar"><button id="list" type="button" aria-label="保留草稿并返回"><svg><use href="#return"/></svg></button>
+    <button id="discard" type="button" hidden>舍弃修改</button><button id="save">保存</button></div>
+   <div class="rule"><time id="date"></time><span id="saved" role="status"></span></div>
+   <input id="title" type="text" placeholder="标题" aria-label="标题" autocomplete="off">
+   <textarea id="text" placeholder="今天，" aria-label="正文"></textarea>
+   <div class="bottom"><button type="button" id="erase" aria-label="删除记事"><svg><use href="#bin"/></svg></button><span id="counter"></span></div>
+  </form>
+ </section>
+ <button id="lamp" title="切换明暗" aria-label="切换到夜间" hidden><svg><use href="#luna"/></svg></button>
+ <div id="shade"></div>
+ <p id="hint" role="status" hidden></p>
+ <dialog id="question" aria-labelledby="questionText">
+  <form method="dialog"><h2 id="questionText"></h2><p id="detail"></p><div><button value="no" autofocus>取消</button><button value="yes" id="yes"></button></div></form>
+ </dialog>
+ <noscript>请用允许运行 JavaScript 的浏览器打开拉线记事。</noscript>
+</main>
+<script src="paper.js"></script>
+</body>
+</html>

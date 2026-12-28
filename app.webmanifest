@@ -1,0 +1,9 @@
+{
+ "name":"拉线记事 · 羽翼版 3","short_name":"羽翼版 3","id":"./","scope":"./","start_url":"./wing-3.html","lang":"zh-CN","display":"standalone",
+ "background_color":"#d4d1d3","theme_color":"#d4d1d3",
+ "icons":[
+   {"src":"media/badge.png","type":"image/png","sizes":"192x192"},
+   {"src":"media/icon.png","type":"image/png","sizes":"512x512"},
+   {"src":"media/maskable.png","type":"image/png","sizes":"512x512","purpose":"maskable"}
+ ]
+}
